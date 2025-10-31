@@ -31,8 +31,13 @@ public class RestTemplateClient {
         String url = "http://localhost:8080/usuarios/" + id;
 
         // Codigo faltante
+        ResponseEntity<String> responseEntity = restTemplate.getForEntity(url, String.class);
+        if (!responseEntity.getStatusCode().equals(HttpStatus.OK)){
+            log.error("Error al invocar la url {}", url);
+            return "";
+        }
 
-        return "";
+        return responseEntity.getBody();
     }
 
     public String createUser(Usuario usuario) {

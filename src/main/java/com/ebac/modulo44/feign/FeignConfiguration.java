@@ -31,6 +31,14 @@ public class FeignConfiguration {
                 .target(FeignApiClient.class, apiUrl);
     }
 
+    @Bean(name = "feignApiPhone")
+    FeignApiPhone getPhoneClient() {
+        return Feign.builder()
+                .encoder(new JacksonEncoder())
+                .decoder(new JacksonDecoder())
+                .target(FeignApiPhone.class, apiUrl);
+    }
+
     @Bean(name = "apiUrl")
     String getApiUrl() {
         return apiUrl;

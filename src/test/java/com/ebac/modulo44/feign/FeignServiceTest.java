@@ -31,14 +31,14 @@ class FeignServiceTest {
 
     @Test
     public void testGetUserById() {
-        Usuario usuario = feignService.getUserById(3).getResponseEntity().getBody();
+        Usuario usuario = feignService.getUserById(0).getResponseEntity().getBody();
         log.info("Usuario: {}", usuario);
     }
 
     @Test
     public void testCreateUser() {
         Usuario usuario = Usuario.builder()
-                .nombre("Esteban3")
+                .nombre("juan")
                 .edad(28)
                 .build();
         ResponseWrapper<Usuario> responseWrapper = feignService.createUser(usuario);

@@ -27,7 +27,16 @@ public class FeignService {
     public ResponseWrapper<Usuario> getUserById(int id) {
         log.info("Obteniendo usuario con id {}", id);
         // Tarea agregar validaciones pertinentes
-        return feignApiClient.getUserById(id);
+        if (id>0) {
+            if (!feignApiClient.getUserById(id).isSuccess()) {
+                log.error("Usuario no encontrado con id {}", id);
+                return null;
+            }
+            return feignApiClient.getUserById(id);
+        }else{
+            log.error("Id no valido {}", id);
+            return null;
+        }
     }
 
     public ResponseWrapper<Usuario> createUser(Usuario user) {

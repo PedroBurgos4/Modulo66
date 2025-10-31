@@ -33,16 +33,32 @@ public class RestTemplateService {
 
     public void getUserById(int id) throws JsonProcessingException {
         String user = restTemplateClient.getUserById(id);
-
         // Codigo faltante
+
+        if (!user.isEmpty()) {
+             ResponseWrapper<Usuario> usuario = objectMapper.readValue(user, new TypeReference<>() {});
+             if (usuario.isSuccess()) {
+                 log.info(usuario.getMessage());
+                 log.info(usuario.getResponseEntity().getBody().toString());
+             }
+
+        }else{
+            log.error("Usuario no encontrado con id {}", id);
+        }
+
     }
 
-    public void createUser(Usuario usuario) {
+    public void createUser(Usuario usuario) throws JsonProcessingException {
         String usuarioCreado = restTemplateClient.createUser(usuario);
 
         // Completar para mapear a un objeto Usuario utilizando el objectMapper
+        ResponseWrapper<Usuario> newUsuario = objectMapper.readValue(usuarioCreado, new TypeReference<>() {});
 
-        log.info("Usuario creado: {}", usuarioCreado);
+       // log.info("Usuario creado: {}", usuarioCreado);
+        if (newUsuario.isSuccess()) {
+            log.info(newUsuario.getMessage());
+            log.info(newUsuario.getResponseEntity().getBody().toString());
+        }
     }
 
     public void updateUser(Usuario usuario, long id) {

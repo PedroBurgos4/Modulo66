@@ -29,11 +29,11 @@ class RestTemplateServiceTest {
     @Test
     public void testGetUserById() throws JsonProcessingException {
         //Agregar implementacion en clase RestTemplateClient
-        restTemplateService.getUserById(2);
+        restTemplateService.getUserById(1);
     }
 
     @Test
-    public void testCreateUser() {
+    public void testCreateUser() throws JsonProcessingException {
         Usuario usuario = Usuario.builder()
                 .nombre("Ramon")
                 .edad(32)
@@ -44,7 +44,7 @@ class RestTemplateServiceTest {
 
     @Test
     public void testUpdateUserById() {
-        int id = 18;
+        int id = 1;
         Usuario usuario = Usuario.builder()
                 .idUsuario(id)
                 .nombre("Ramona")
@@ -55,7 +55,9 @@ class RestTemplateServiceTest {
     }
 
     @Test
-    public void testDeleteUserById() {
-        restTemplateService.deleteUser(18);
+    public void testDeleteUserById() throws JsonProcessingException {
+        restTemplateService.getUsers();
+        restTemplateService.deleteUser(2);
+        restTemplateService.getUsers();
     }
 }
